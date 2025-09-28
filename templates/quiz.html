@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Game</title>
+</head>
+<body>
+    <h1>Quiz Game 🎉</h1>
+    <form method="POST">
+        {% for idx, q in enumerate(questions) %}
+            <p><strong>{{ q.question }}</strong></p>
+            {% for option in q.options %}
+                <input type="radio" name="q{{ idx }}" value="{{ option }}" required> {{ option }}<br>
+            {% endfor %}
+            <br>
+        {% endfor %}
+        <input type="submit" value="Submit">
+    </form>
+</body>
+</html>
